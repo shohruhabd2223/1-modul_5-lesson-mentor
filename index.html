@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PDP Junior - Mentor Guide (5-Dars)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        pdp: {
+                            cyan: '#00D1D1',
+                            dark: '#0F172A',
+                            card: '#1E293B',
+                            hover: '#334155'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0F172A;
+            color: #e2e8f0;
+        }
+        .glass-header {
+            background: rgba(15, 23, 42, 0.9);
+            backdrop-filter: blur(10px);
+        }
+        .timeline-line {
+            position: absolute;
+            left: 24px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: #334155;
+            z-index: 0;
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <header class="glass-header fixed w-full top-0 z-50 border-b border-gray-800 h-16 flex items-center justify-between px-6 shadow-lg">
+        <div class="flex items-center gap-3">
+            <div class="w-8 h-8 rounded-full bg-pdp-cyan flex items-center justify-center text-pdp-dark font-bold">
+                <i class="fas fa-chalkboard-teacher"></i>
+            </div>
+            <div>
+                <h1 class="font-bold text-lg leading-none text-white">Mentor<span class="text-pdp-cyan">Guide</span></h1>
+                <p class="text-xs text-gray-400">Python 5-dars: String & Slicing</p>
+            </div>
+        </div>
+
+        <!-- PDP Junior Logo -->
+        <div class="flex items-center gap-3 opacity-90 hover:opacity-100 transition-opacity">
+            <div class="relative w-10 h-10 flex items-center justify-center bg-pdp-cyan rounded-full shadow-[0_0_10px_rgba(0,209,209,0.3)]">
+                <div class="w-6 h-3 bg-pdp-dark rounded-full flex items-center justify-center gap-0.5">
+                    <span class="text-pdp-cyan font-bold text-[8px]">&gt;</span>
+                    <span class="w-1.5 h-[1.5px] bg-pdp-cyan rounded-full"></span>
+                </div>
+            </div>
+            <div class="hidden md:flex flex-col leading-none">
+                <span class="text-xl font-extrabold text-white tracking-tight">PDP</span>
+                <span class="text-sm font-bold text-pdp-cyan tracking-tight">Junior</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow pt-24 pb-12 px-4 md:px-8 max-w-5xl mx-auto w-full">
+
+        <!-- Lesson Goal -->
+        <div class="bg-blue-900/20 border border-blue-500/30 rounded-2xl p-6 mb-8 relative overflow-hidden group">
+            <div class="flex items-start gap-4 relative z-10">
+                <div class="w-10 h-10 rounded-full bg-blue-500/20 flex items-center justify-center flex-shrink-0 text-blue-400">
+                    <i class="fas fa-bullseye text-xl"></i>
+                </div>
+                <div>
+                    <h2 class="text-xl font-bold text-blue-100 mb-2">Dars maqsadi</h2>
+                    <ul class="space-y-2 text-gray-300 text-sm md:text-base">
+                        <li class="flex items-center gap-2">
+                            <i class="fas fa-font text-blue-400"></i>
+                            <span>String nima ekanligini va uni yaratish usullarini ('', "", """ """) o'rganish.</span>
+                        </li>
+                        <li class="flex items-center gap-2">
+                            <i class="fas fa-cut text-blue-400"></i>
+                            <span>Index tushunchasi va Slicing (kesib olish) orqali matnlar bilan ishlash.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Lesson Timeline -->
+        <h3 class="text-gray-400 uppercase tracking-wider text-sm font-bold mb-6 pl-2">Dars rejasi (Timeline)</h3>
+
+        <div class="relative space-y-6">
+            <div class="timeline-line md:left-[27px]"></div>
+
+            <!-- Step 1: Homework Check -->
+            <div class="relative pl-14 md:pl-16 group">
+                <div class="absolute left-0 top-1 w-12 h-12 md:w-14 md:h-14 bg-pdp-card border border-gray-700 rounded-full flex items-center justify-center z-10 font-bold text-gray-400 group-hover:border-pdp-cyan group-hover:text-pdp-cyan transition-colors shadow-lg shadow-black/50">
+                    1
+                </div>
+                <div class="bg-pdp-card border border-gray-700 rounded-xl p-5 hover:bg-pdp-hover transition-all duration-300 cursor-pointer" onclick="toggleTask(this)">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-2">
+                        <h4 class="text-lg font-bold text-white flex items-center gap-2">
+                            <i class="fas fa-clipboard-check text-yellow-500"></i> Uyga vazifa tekshirish
+                        </h4>
+                        <span class="px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 text-xs font-bold border border-blue-500/20 w-fit">
+                            <i class="far fa-clock mr-1"></i> Max 10 daqiqa
+                        </span>
+                    </div>
+                    <p class="text-gray-400 text-sm">4-dars (Input va Math) vazifalarini tekshirish. PyCharmda papkalar to'g'ri ochilganini nazorat qilish.</p>
+                </div>
+            </div>
+
+            <!-- Step 2: String Theory (Updated with Quotes Explanation) -->
+            <div class="relative pl-14 md:pl-16 group">
+                <div class="absolute left-0 top-1 w-12 h-12 md:w-14 md:h-14 bg-pdp-card border border-gray-700 rounded-full flex items-center justify-center z-10 font-bold text-gray-400 group-hover:border-pdp-cyan group-hover:text-pdp-cyan transition-colors shadow-lg shadow-black/50">
+                    2
+                </div>
+                <div class="bg-pdp-card border border-gray-700 rounded-xl p-5 hover:bg-pdp-hover transition-all duration-300 cursor-pointer" onclick="toggleTask(this)">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-2">
+                        <h4 class="text-lg font-bold text-white flex items-center gap-2">
+                            <i class="fas fa-question-circle text-green-400"></i> String: Nazariya va Qo'shtirnoqlar
+                        </h4>
+                        <span class="px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 text-xs font-bold border border-blue-500/20 w-fit">
+                            <i class="far fa-clock mr-1"></i> 10 daqiqa
+                        </span>
+                    </div>
+                    <div class="text-gray-400 text-xs mb-3 space-y-2">
+                        <p><strong>Nima u?</strong> Matnli ma'lumot (Ism, Manzil, Xabar).</p>
+                        <p><strong>Yozilishi:</strong> <code class="text-green-300">'...'</code>, <code class="text-green-300">"..."</code>, <code class="text-green-300">"""..."""</code></p>
+                    </div>
+
+                    <!-- Mentor Tip: Quotes Explanation -->
+                    <div class="bg-gray-800 border border-gray-600 p-3 rounded-lg flex flex-col gap-2 text-xs">
+                        <div class="flex items-center gap-2 font-bold text-pdp-cyan mb-1">
+                            <i class="fas fa-lightbulb"></i> Mentor Uchun: Qo'shtirnoqlar Farqi
+                        </div>
+                        <div class="space-y-2 text-gray-300">
+                            <div>
+                                <span class="font-bold text-white">1. Bittalik (' '):</span> Oddiy so'zlar uchun.
+                                <br><code class="text-green-400">name = 'Ali'</code>
+                            </div>
+                            <div>
+                                <span class="font-bold text-white">2. Ikkitalik (" "):</span> So'z ichida <strong>tutuq belgisi (')</strong> bo'lsa ishlatiladi.
+                                <br><code class="text-green-400">city = "Farg'ona"</code> <span class="text-red-400">(Agar 'Farg'ona' bo'lsa xato beradi)</span>
+                            </div>
+                            <div>
+                                <span class="font-bold text-white">3. Uchtalik (""" """):</span> Ko'p qatorli matnlar (sherlar) yoki ichida ham (') ham (") qatnashgan murakkab matnlar uchun.
+                                <br><code class="text-green-400">text = """Bu juda<br>uzun matn"""</code>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3: Indexing & Slicing Practice -->
+            <div class="relative pl-14 md:pl-16 group">
+                <div class="absolute left-0 top-1 w-12 h-12 md:w-14 md:h-14 bg-pdp-card border border-pdp-cyan/50 rounded-full flex items-center justify-center z-10 font-bold text-pdp-cyan shadow-[0_0_15px_rgba(0,209,209,0.3)]">
+                    3
+                </div>
+                <div class="bg-pdp-card border border-pdp-cyan/50 rounded-xl p-5 hover:bg-pdp-hover transition-all duration-300 cursor-pointer relative overflow-hidden" onclick="toggleTask(this)">
+                    <div class="absolute top-0 right-0 w-16 h-16 bg-pdp-cyan blur-3xl opacity-10"></div>
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-2">
+                        <h4 class="text-lg font-bold text-white flex items-center gap-2">
+                            <i class="fas fa-laptop-code text-pdp-cyan"></i> Slayd bo'yicha dars & Amaliyot
+                        </h4>
+                        <span class="px-3 py-1 rounded-full bg-pdp-cyan/10 text-pdp-cyan text-xs font-bold border border-pdp-cyan/20 w-fit">
+                            <i class="far fa-clock mr-1"></i> 35 daqiqa
+                        </span>
+                    </div>
+                    <ul class="list-disc list-inside text-gray-300 text-sm mb-3">
+                        <li><strong>Indexlash:</strong> 0 dan boshlanishi. (P y t h o n -> 0 1 2 3 4 5)</li>
+                        <li><strong>Element olish:</strong> <code>text[0]</code>, <code>text[2]</code></li>
+                        <li><strong>Slicing (Kesish):</strong> <code>text[0:3]</code></li>
+                    </ul>
+
+                    <!-- Mentor Tip: Slicing -->
+                    <div class="bg-yellow-500/10 border border-yellow-500/30 p-3 rounded-lg flex gap-3">
+                        <i class="fas fa-exclamation-triangle text-yellow-500 mt-1"></i>
+                        <div class="text-xs text-yellow-100/80">
+                            <strong>Muhim:</strong> Bolalar <code class="text-white">[start:stop]</code> da <strong>stop</strong> indeksi kirmasligini (not included) ko'p adashishadi.
+                            <br>
+                            <em>Misol:</em> <code>[0:3]</code> -> 0, 1, 2 (3 kirmaydi).
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 4: Break -->
+            <div class="relative pl-14 md:pl-16 group">
+                <div class="absolute left-0 top-1 w-12 h-12 md:w-14 md:h-14 bg-pdp-card border border-gray-700 rounded-full flex items-center justify-center z-10 font-bold text-gray-400 group-hover:border-pdp-cyan group-hover:text-pdp-cyan transition-colors shadow-lg shadow-black/50">
+                    4
+                </div>
+                <div class="bg-pdp-card border border-gray-700 rounded-xl p-5 hover:bg-pdp-hover transition-all duration-300 cursor-pointer" onclick="toggleTask(this)">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-2">
+                        <h4 class="text-lg font-bold text-white flex items-center gap-2">
+                            <i class="fas fa-coffee text-orange-400"></i> Tanaffus
+                        </h4>
+                        <span class="px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 text-xs font-bold border border-blue-500/20 w-fit">
+                            <i class="far fa-clock mr-1"></i> 5 daqiqa
+                        </span>
+                    </div>
+                    <p class="text-gray-400 text-sm">Oddiy slicing tugagach, Negative indexga o'tishdan oldin tanaffus.</p>
+                </div>
+            </div>
+
+            <!-- Step 5: Remaining Topics -->
+            <div class="relative pl-14 md:pl-16 group">
+                <div class="absolute left-0 top-1 w-12 h-12 md:w-14 md:h-14 bg-pdp-card border border-gray-700 rounded-full flex items-center justify-center z-10 font-bold text-gray-400 group-hover:border-pdp-cyan group-hover:text-pdp-cyan transition-colors shadow-lg shadow-black/50">
+                    5
+                </div>
+                <div class="bg-pdp-card border border-gray-700 rounded-xl p-5 hover:bg-pdp-hover transition-all duration-300 cursor-pointer" onclick="toggleTask(this)">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-2">
+                        <h4 class="text-lg font-bold text-white flex items-center gap-2">
+                            <i class="fas fa-exchange-alt text-purple-400"></i> Mavzuni davomi
+                        </h4>
+                        <span class="px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 text-xs font-bold border border-blue-500/20 w-fit">
+                            <i class="far fa-clock mr-1"></i> 25 daqiqa
+                        </span>
+                    </div>
+                    <ul class="list-disc list-inside text-gray-400 text-sm space-y-1 mb-2">
+                        <li><strong>Negative Index:</strong> Oxiridan sanash (-1 dan boshlanadi).</li>
+                        <li><strong>Negative Slicing:</strong> Oxiridan kesib olish.</li>
+                        <li><strong>Reverse:</strong> <code>text[::-1]</code> (Teskari o'girish).</li>
+                    </ul>
+                    <div class="bg-purple-900/30 p-2 rounded border border-purple-500/30 text-xs text-purple-200">
+                        <strong>Misol:</strong> Amir Temur haqidagi uzun matnni oxirgi harfini sanamasdan <code>[-1]</code> bilan topish qulayligini ko'rsating.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 6: Kahoot -->
+            <div class="relative pl-14 md:pl-16 group">
+                <div class="absolute left-0 top-1 w-12 h-12 md:w-14 md:h-14 bg-pdp-card border border-gray-700 rounded-full flex items-center justify-center z-10 font-bold text-gray-400 group-hover:border-pdp-cyan group-hover:text-pdp-cyan transition-colors shadow-lg shadow-black/50">
+                    6
+                </div>
+                <div class="bg-pdp-card border border-gray-700 rounded-xl p-5 hover:bg-pdp-hover transition-all duration-300 cursor-pointer" onclick="toggleTask(this)">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-2">
+                        <h4 class="text-lg font-bold text-white flex items-center gap-2">
+                            <i class="fas fa-gamepad text-indigo-400"></i> Kahoot
+                        </h4>
+                        <span class="px-3 py-1 rounded-full bg-blue-500/10 text-blue-400 text-xs font-bold border border-blue-500/20 w-fit">
+                            <i class="far fa-clock mr-1"></i> 10 daqiqa
+                        </span>
+                    </div>
+                    <p class="text-gray-400 text-sm">Index va Slicing bo'yicha savollar.</p>
+                </div>
+            </div>
+
+            <!-- Step 7: Homework -->
+            <div class="relative pl-14 md:pl-16 group">
+                <div class="absolute left-0 top-1 w-12 h-12 md:w-14 md:h-14 bg-pdp-card border border-gray-700 rounded-full flex items-center justify-center z-10 font-bold text-gray-400 group-hover:border-pdp-cyan group-hover:text-pdp-cyan transition-colors shadow-lg shadow-black/50">
+                    7
+                </div>
+                <div class="bg-pdp-card border border-gray-700 rounded-xl p-5 hover:bg-pdp-hover transition-all duration-300 cursor-pointer" onclick="toggleTask(this)">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-2">
+                        <h4 class="text-lg font-bold text-white flex items-center gap-2">
+                            <i class="fas fa-home text-pink-500"></i> Uyga vazifa
+                        </h4>
+                        <span class="px-3 py-1 rounded-full bg-gray-600/30 text-gray-300 text-xs font-bold border border-gray-500/20 w-fit">
+                            <i class="fas fa-flag-checkered mr-1"></i> Yakun
+                        </span>
+                    </div>
+                    <p class="text-gray-400 text-sm">Vazifalarni tashlab berish va tushuntirish ("Developer"dan 'v' ni olish, Ismni teskari qilish va h.k).</p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- NEW SECTION: Suggested Student Site Tasks -->
+        <h3 class="text-gray-400 uppercase tracking-wider text-sm font-bold mb-6 pl-2 mt-8 border-t border-gray-700 pt-8">Student Sayt uchun Tavsiya etilgan Masalalar</h3>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <!-- Task Idea 1 -->
+            <div class="bg-gray-800/50 p-5 rounded-xl border border-gray-700">
+                <h4 class="text-pdp-cyan font-bold text-sm mb-3"><i class="fas fa-bug mr-2"></i> Xatoni Top (String)</h4>
+                <p class="text-gray-400 text-xs mb-3">O'quvchilarga noto'g'ri yozilgan stringni ko'rsatib, to'g'irlashni so'rash.</p>
+                <div class="bg-black p-3 rounded text-xs font-mono">
+                    <span class="text-red-400"># Xato kod:</span><br>
+                    text = 'O'zbekiston'<br>
+                    <span class="text-gray-500"># Nega xato? Chunki ' ochilib ' yopildi, qolgan qismi tashqarida qoldi.</span>
+                </div>
+            </div>
+
+            <!-- Task Idea 2 -->
+            <div class="bg-gray-800/50 p-5 rounded-xl border border-gray-700">
+                <h4 class="text-purple-400 font-bold text-sm mb-3"><i class="fas fa-feather-alt mr-2"></i> Sher Yozish</h4>
+                <p class="text-gray-400 text-xs mb-3">Ko'p qatorli string (<code>"""</code>) dan foydalanishni mashq qilish.</p>
+                <div class="bg-black p-3 rounded text-xs font-mono text-green-400">
+                    poem = """Men nechun<br>
+                    sevaman<br>
+                    O'zbekistonni?"""
+                </div>
+            </div>
+
+            <!-- Task Idea 3 -->
+            <div class="bg-gray-800/50 p-5 rounded-xl border border-gray-700">
+                <h4 class="text-blue-400 font-bold text-sm mb-3"><i class="fas fa-user-secret mr-2"></i> Yashirin So'z</h4>
+                <p class="text-gray-400 text-xs mb-3">Katta matn ichidan ma'lum bir so'zni slicing yordamida ajratib olish.</p>
+                <div class="bg-black p-3 rounded text-xs font-mono text-blue-300">
+                    txt = "Code: Secret123"<br>
+                    print(txt[6:]) # Secret123
+                </div>
+            </div>
+
+            <!-- Task Idea 4 -->
+            <div class="bg-gray-800/50 p-5 rounded-xl border border-gray-700">
+                <h4 class="text-orange-400 font-bold text-sm mb-3"><i class="fas fa-history mr-2"></i> Palindrom Tekshirish</h4>
+                <p class="text-gray-400 text-xs mb-3">So'zni teskarisiga o'girib, o'zi bilan bir xil ekanligini ko'rish (masalan: "aziza").</p>
+                <div class="bg-black p-3 rounded text-xs font-mono text-orange-300">
+                    word = "aziza"<br>
+                    print(word == word[::-1]) # True
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="text-center py-6 text-gray-600 text-sm border-t border-gray-800 mt-auto">
+        &copy; 2024 PDP Junior Mentor System
+    </footer>
+
+    <script>
+        // Task bajarildi effekti
+        function toggleTask(element) {
+            element.classList.toggle('border-pdp-cyan');
+            element.classList.toggle('bg-slate-800');
+            const icon = element.querySelector('h4');
+            icon.classList.toggle('text-pdp-cyan');
+
+            // Opacity o'zgartirish (bajarilganligini bildirish uchun)
+            if (element.classList.contains('border-pdp-cyan')) {
+                element.style.opacity = "0.6";
+            } else {
+                element.style.opacity = "1";
+            }
+        }
+    </script>
+</body>
+</html>
